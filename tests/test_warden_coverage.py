@@ -14,6 +14,7 @@ from pqe.planning.generate import build_plan
 from pqe.postgres import fresh_postgres
 from pqe.runners.functional import CommandsRunner
 from pqe.runners.ui import UiRunner, launch_options
+
 from .conftest import make_config
 
 
