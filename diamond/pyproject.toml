@@ -21,7 +21,7 @@ stt-mlx = ["mlx-whisper>=0.4"]            # Apple Silicon, Metal-accelerated (re
 stt-faster = ["faster-whisper>=1.1"]      # CPU/CUDA, any OS
 mcp = ["mcp>=1.2"]
 mac = ["diamond-engine[audio,stt-mlx,mcp]"]
-dev = ["pytest>=8", "ruff>=0.14"]
+dev = ["numpy>=1.26", "pytest>=8", "ruff>=0.14"]
 
 [project.scripts]
 diamond = "diamond.cli:main"
