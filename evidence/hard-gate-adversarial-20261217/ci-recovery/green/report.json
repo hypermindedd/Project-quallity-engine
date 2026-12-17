@@ -1,0 +1,212 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "pqe-gates",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "ce25b624b6fb",
+  "started_at": "2026-12-17T09:04:44+00:00",
+  "finished_at": "2026-12-17T09:04:50+00:00",
+  "decision": {
+    "decision": "GO",
+    "reasons": [
+      "no blocking findings; all hard-gate goals met"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "PASS",
+      "checks": [
+        "command.ui_recovery",
+        "command.lint",
+        "command.all_tests"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 0,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.ui_recovery",
+      "title": "ui_recovery",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.ui_recovery",
+          "file": ".",
+          "name": "ui_recovery",
+          "status": "PASS",
+          "duration_s": 0.49195428099983474,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-ui_recovery.log"
+      ],
+      "duration_s": 0.492
+    },
+    {
+      "check_id": "command.lint",
+      "title": "lint",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.lint",
+          "file": ".",
+          "name": "lint",
+          "status": "PASS",
+          "duration_s": 0.021330391999981657,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-lint.log"
+      ],
+      "duration_s": 0.021
+    },
+    {
+      "check_id": "command.all_tests",
+      "title": "all_tests",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.all_tests",
+          "file": ".",
+          "name": "all_tests",
+          "status": "PASS",
+          "duration_s": 6.353430999000011,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-all_tests.log"
+      ],
+      "duration_s": 6.353
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 3,
+    "findings": 0,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 0,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

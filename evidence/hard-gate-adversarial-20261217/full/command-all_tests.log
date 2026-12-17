@@ -1,0 +1,8 @@
+........................................................................ [ 80%]
+............s..ss                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_ui_runner.py:43: required tool not installed: chromium for playwright (BrowserType.launch: Target page, context or browser has been closed)
+SKIPPED [1] tests/test_warden_coverage.py:41: PostgreSQL binaries required
+SKIPPED [1] tests/test_warden_coverage.py:51: set PQE_AXE_TEST_SOURCE to the local axe-core distribution
+86 passed, 3 skipped in 6.10s
+

@@ -1,0 +1,190 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "pqe-gates",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "ce25b624b6fb",
+  "started_at": "2026-12-17T09:04:20+00:00",
+  "finished_at": "2026-12-17T09:04:20+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.ui_recovery"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.ui_recovery"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.ui_recovery",
+      "title": "ui_recovery",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.ui_recovery",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: ui_recovery",
+          "detail": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_____________ test_probe_navigation_recovery_failure_is_not_hidden _____________\n\n    def test_probe_navigation_recovery_failure_is_not_hidden():\n        from types import SimpleNamespace\n    \n        from pqe.runners.ui import UiRunner\n    \n        result = CheckResult(\"ui.interaction\", \"click\", Dimension.UI_INTERACTION, Status.PASS)\n        collector = SimpleNamespace(snapshot=lambda: (0, 0, 0), errors=[], console=[], failed=[])\n        UiRunner()._click_everything(result, _ProbePage(), collector, \"https://fixture.test/\", 1, _ProbeNavigationError)\n>       assert any(f.severity.value in (\"SEV0\", \"SEV1\") for f in result.findings)\nE       assert False\nE        +  where False = any(<generator object test_probe_navigation_recovery_failure_is_not_hidden.<locals>.<genexpr> at 0x7ff730966670>)\n\ntests/test_hard_gate_adversarial.py:134: AssertionError\n__________ test_probe_recovery_does_not_swallow_unexpected_exception ___________\n\n    def test_probe_recovery_does_not_swallow_unexpected_exception():\n        from types import SimpleNamespace\n    \n        from pqe.runners.ui import UiRunner\n    \n        result = CheckResult(\"ui.interaction\", \"click\", Dimension.UI_INTERACTION, Status.PASS)\n        collector = SimpleNamespace(snapshot=lambda: (0, 0, 0), errors=[], console=[], failed=[])\n>       with pytest.raises(ValueError, match=\"unexpected probe failure\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/test_hard_gate_adversarial.py:145: Failed\n=========================== short test summary info ============================\nFAILED tests/test_hard_gate_adversarial.py::test_probe_navigation_recovery_failure_is_not_hidden\nFAILED tests/test_hard_gate_adversarial.py::test_probe_recovery_does_not_swallow_unexpected_exception\n2 failed, 12 deselected in 0.05s",
+          "location": null,
+          "evidence": {
+            "key": "ui_recovery",
+            "argv": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "tests/test_hard_gate_adversarial.py",
+              "-k",
+              "probe_navigation or probe_recovery"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "a374bdfdf8298a47"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.ui_recovery",
+          "file": ".",
+          "name": "ui_recovery",
+          "status": "FAIL",
+          "duration_s": 0.545700085000135,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-ui_recovery.log"
+      ],
+      "duration_s": 0.546
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

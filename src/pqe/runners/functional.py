@@ -70,6 +70,8 @@ class PytestRunner(Runner):
     def execute(self, ctx: RunContext) -> list[CheckResult]:
         spec = ctx.config.pytest
         junit = ctx.out_dir / "pytest-junit.xml"
+        # An existing output directory may contain another revision’s receipt.
+        junit.unlink(missing_ok=True)
         argv = [*spec.argv, f"--junitxml={junit}", "-o", "junit_family=xunit1", "-p", "no:cacheprovider"]
         proc = ctx.run(argv, cwd=spec.cwd, env=ctx.build_env(spec.env), timeout_s=spec.timeout_s)
         (ctx.out_dir / "pytest.log").write_text(ctx.redact(proc.stdout + "\n" + proc.stderr), encoding="utf-8")

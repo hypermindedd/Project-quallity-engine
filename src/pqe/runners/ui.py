@@ -442,33 +442,41 @@ class UiRunner(Runner):
             if index >= len(handles):
                 break
             el = handles[index]
+            restore_failed = False
             try:
-                if not el.is_visible():
-                    continue
-                label = el.evaluate(DESCRIBE_JS)
-                if any(word in label.lower() for word in skip):
-                    continue
-                href = el.get_attribute("href") or ""
-                if href and not href.startswith(("#", "/")) and urlsplit(href).netloc and urlsplit(href).netloc != urlsplit(url).netloc:
-                    continue  # never leave the application under test
-                before = c.snapshot()
-                el.click(timeout=3000, no_wait_after=False)
-                page.wait_for_timeout(400)
-                clicked += 1
-                self._record_errors(result, c, before, url, f"clicking {label}")
-                result.tests.append(TestCase(f"ui.click::{slug(url)}::{index}", url, f"click {label}", Status.PASS if c.snapshot() == before else Status.FAIL))
+                if el.is_visible():
+                    label = el.evaluate(DESCRIBE_JS)
+                    href = el.get_attribute("href") or ""
+                    external = (href and not href.startswith(("#", "/")) and urlsplit(href).netloc
+                                and urlsplit(href).netloc != urlsplit(url).netloc)
+                    if not external and not any(word in label.lower() for word in skip):
+                        before = c.snapshot()
+                        el.click(timeout=3000, no_wait_after=False)
+                        page.wait_for_timeout(400)
+                        clicked += 1
+                        self._record_errors(result, c, before, url, f"clicking {label}")
+                        result.tests.append(TestCase(f"ui.click::{slug(url)}::{index}", url, f"click {label}",
+                                                     Status.PASS if c.snapshot() == before else Status.FAIL))
             except PlaywrightError as exc:
                 message = str(exc).splitlines()[0]
-                if "not attached" in message or "not visible" in message or "intercepts pointer" in message:
-                    continue  # element moved or is covered; not a defect by itself
-                result.findings.append(Finding("ui.interaction", Dimension.UI_INTERACTION, Severity.SEV3, "Control could not be clicked",
-                                               detail=message[:300], location=Location(url), evidence={"key": f"{url}:noclick:{index}"}))
+                if not any(reason in message for reason in ("not attached", "not visible", "intercepts pointer")):
+                    result.findings.append(Finding("ui.interaction", Dimension.UI_INTERACTION, Severity.SEV3,
+                                                   "Control could not be clicked", detail=message[:300],
+                                                   location=Location(url), evidence={"key": f"{url}:noclick:{index}"}))
             finally:
                 if page.url.split("#")[0] != url.split("#")[0]:
                     try:
                         page.goto(url, wait_until="networkidle", timeout=30_000)
-                    except PlaywrightError:
-                        break
+                    except PlaywrightError as exc:
+                        restore_failed = True
+                        detail = str(exc).splitlines()[0][:300]
+                        result.tests.append(TestCase(f"ui.restore::{slug(url)}::{index}", url,
+                                                     "restore page after click", Status.FAIL, message=detail))
+                        result.findings.append(Finding("ui.interaction", Dimension.UI_INTERACTION, Severity.SEV1,
+                                                       "Could not restore page after click", detail=detail,
+                                                       location=Location(url), evidence={"key": f"{url}:restore:{index}"}))
+            if restore_failed:
+                break  # stop an incomplete traversal; do not suppress unexpected exceptions
         result.metrics.setdefault("clicks", 0)
         result.metrics["clicks"] += clicked
 

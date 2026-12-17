@@ -1,0 +1,179 @@
+FFFFFFFF.FFF                                                             [100%]
+=================================== FAILURES ===================================
+________________ test_duplicate_receipts_do_not_satisfy_minimum ________________
+
+    def test_duplicate_receipts_do_not_satisfy_minimum():
+        case = Case("suite.py::one", "suite.py", "one", Status.PASS)
+        results = [CheckResult(f"functional.{i}", "suite", Dimension.FUNCTIONAL, Status.PASS, tests=[case])
+                   for i in range(2)]
+        goal = Goal("required", "two unique tests", [Criterion("tests", select=["suite.py::*"], min_tests=2)], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='two unique tests', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='', c...rdict(kind='tests', reference='suite.py::*', status=<Status.PASS: 'PASS'>, detail='2 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:15: AssertionError
+___________ test_selected_nonpassing_cases_cannot_be_hidden[SKIPPED] ___________
+
+status = <Status.SKIPPED: 'SKIPPED'>
+
+    @pytest.mark.parametrize("status", [Status.SKIPPED, Status.ERROR, Status.UNCALIBRATED])
+    def test_selected_nonpassing_cases_cannot_be_hidden(status):
+        cases = [Case("suite.py::one", "suite.py", "one", Status.PASS),
+                 Case("suite.py::two", "suite.py", "two", status)]
+        results = [CheckResult("functional.suite", "suite", Dimension.FUNCTIONAL, Status.PASS, tests=cases)]
+        goal = Goal("required", "all selected tests", [Criterion("tests", select=["suite.py::*"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='all selected tests', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='',...rdict(kind='tests', reference='suite.py::*', status=<Status.PASS: 'PASS'>, detail='1 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:26: AssertionError
+____________ test_selected_nonpassing_cases_cannot_be_hidden[ERROR] ____________
+
+status = <Status.ERROR: 'ERROR'>
+
+    @pytest.mark.parametrize("status", [Status.SKIPPED, Status.ERROR, Status.UNCALIBRATED])
+    def test_selected_nonpassing_cases_cannot_be_hidden(status):
+        cases = [Case("suite.py::one", "suite.py", "one", Status.PASS),
+                 Case("suite.py::two", "suite.py", "two", status)]
+        results = [CheckResult("functional.suite", "suite", Dimension.FUNCTIONAL, Status.PASS, tests=cases)]
+        goal = Goal("required", "all selected tests", [Criterion("tests", select=["suite.py::*"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='all selected tests', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='',...rdict(kind='tests', reference='suite.py::*', status=<Status.PASS: 'PASS'>, detail='1 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:26: AssertionError
+________ test_selected_nonpassing_cases_cannot_be_hidden[UNCALIBRATED] _________
+
+status = <Status.UNCALIBRATED: 'UNCALIBRATED'>
+
+    @pytest.mark.parametrize("status", [Status.SKIPPED, Status.ERROR, Status.UNCALIBRATED])
+    def test_selected_nonpassing_cases_cannot_be_hidden(status):
+        cases = [Case("suite.py::one", "suite.py", "one", Status.PASS),
+                 Case("suite.py::two", "suite.py", "two", status)]
+        results = [CheckResult("functional.suite", "suite", Dimension.FUNCTIONAL, Status.PASS, tests=cases)]
+        goal = Goal("required", "all selected tests", [Criterion("tests", select=["suite.py::*"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='all selected tests', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='',...rdict(kind='tests', reference='suite.py::*', status=<Status.PASS: 'PASS'>, detail='1 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:26: AssertionError
+____________ test_missing_selector_is_not_covered_by_other_selector ____________
+
+    def test_missing_selector_is_not_covered_by_other_selector():
+        cases = [Case("suite.py::one", "suite.py", "one", Status.PASS)]
+        results = [CheckResult("functional.suite", "suite", Dimension.FUNCTIONAL, Status.PASS, tests=cases)]
+        goal = Goal("required", "both paths", [Criterion("tests", select=["suite.py::one", "suite.py::two"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='both paths', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='', criteri...', reference='suite.py::one, suite.py::two', status=<Status.PASS: 'PASS'>, detail='1 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:35: AssertionError
+______ test_unmeasured_filtered_check_is_not_a_clean_result[UNCALIBRATED] ______
+
+status = <Status.UNCALIBRATED: 'UNCALIBRATED'>
+
+    @pytest.mark.parametrize("status", [Status.UNCALIBRATED, Status.FAIL])
+    def test_unmeasured_filtered_check_is_not_a_clean_result(status):
+        results = [CheckResult("functional.probe", "example", Dimension.FUNCTIONAL, status)]
+        goal = Goal("required", "known finding rule", [Criterion("check", check="functional.probe", findings=["critical"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='known finding rule', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='',...reference='functional.probe [critical]', status=<Status.PASS: 'PASS'>, detail='no matching findings')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:44: AssertionError
+__________ test_unmeasured_filtered_check_is_not_a_clean_result[FAIL] __________
+
+status = <Status.FAIL: 'FAIL'>
+
+    @pytest.mark.parametrize("status", [Status.UNCALIBRATED, Status.FAIL])
+    def test_unmeasured_filtered_check_is_not_a_clean_result(status):
+        results = [CheckResult("functional.probe", "example", Dimension.FUNCTIONAL, status)]
+        goal = Goal("required", "known finding rule", [Criterion("check", check="functional.probe", findings=["critical"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='known finding rule', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='',...reference='functional.probe [critical]', status=<Status.PASS: 'PASS'>, detail='no matching findings')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:44: AssertionError
+_____________ test_failed_check_without_finding_cannot_generate_go _____________
+
+    def test_failed_check_without_finding_cannot_generate_go():
+        results = [CheckResult("functional.probe", "example", Dimension.FUNCTIONAL, Status.FAIL)]
+>       assert decide(results, []).decision != Decision.GO
+E       AssertionError: assert <Decision.GO: 'GO'> != <Decision.GO: 'GO'>
+E        +  where <Decision.GO: 'GO'> = DecisionRecord(decision=<Decision.GO: 'GO'>, reasons=['no blocking findings; all hard-gate goals met']).decision
+E        +    where DecisionRecord(decision=<Decision.GO: 'GO'>, reasons=['no blocking findings; all hard-gate goals met']) = decide([CheckResult(check_id='functional.probe', title='example', dimension=<Dimension.FUNCTIONAL: 'FUNCTIONAL'>, status=<Status.FAIL: 'FAIL'>, summary='', findings=[], metrics={}, tests=[], artifacts=[], duration_s=0.0)], [])
+E        +  and   <Decision.GO: 'GO'> = Decision.GO
+
+tests/test_hard_gate_adversarial.py:50: AssertionError
+______________ test_nonexecuted_parent_cannot_supply_pass_receipt ______________
+
+    def test_nonexecuted_parent_cannot_supply_pass_receipt():
+        cases = [Case("suite.py::one", "suite.py", "one", Status.PASS)]
+        results = [CheckResult("functional.suite", "suite", Dimension.FUNCTIONAL, Status.SKIPPED, tests=cases)]
+        goal = Goal("required", "executed evidence", [Criterion("tests", select=["suite.py::*"])], hard_gate=True)
+        verdict = evaluate_goal(goal, results, {})
+>       assert verdict.status != GoalStatus.MET
+E       AssertionError: assert <GoalStatus.MET: 'MET'> != <GoalStatus.MET: 'MET'>
+E        +  where <GoalStatus.MET: 'MET'> = GoalVerdict(goal_id='required', title='executed evidence', status=<GoalStatus.MET: 'MET'>, hard_gate=True, source='', ...rdict(kind='tests', reference='suite.py::*', status=<Status.PASS: 'PASS'>, detail='1 test(s) passed')], proposed=False).status
+E        +  and   <GoalStatus.MET: 'MET'> = GoalStatus.MET
+
+tests/test_hard_gate_adversarial.py:67: AssertionError
+_____________ test_zero_test_minimum_is_rejected_by_configuration ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_zero_test_minimum_is_reje0')
+
+    def test_zero_test_minimum_is_rejected_by_configuration(tmp_path):
+        from pqe.config import ConfigError, parse_config
+>       with pytest.raises(ConfigError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'pqe.config.ConfigError'>
+
+tests/test_hard_gate_adversarial.py:72: Failed
+_____________ test_stale_junit_cannot_be_used_as_current_execution _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_stale_junit_cannot_be_use0')
+
+    def test_stale_junit_cannot_be_used_as_current_execution(tmp_path):
+        from pqe.config import parse_config
+        from pqe.orchestrator import RunOptions, run_pipeline
+        import sys
+        (tmp_path / "tests").mkdir()
+        out = tmp_path / "out"
+        out.mkdir()
+        (out/"pytest-junit.xml").write_text('<testsuite><testcase classname="tests.test_stale" name="test_old_pass"/></testsuite>')
+        config = parse_config({"project":{"name":"sample"}, "pytest":{"enabled":True, "argv":[sys.executable,"-c","pass"]},
+            "goals":[{"id":"G","title":"actual run","hard_gate":True,
+                "criteria":[{"kind":"check","check":"functional.pytest"}]}]}, tmp_path)
+        result = run_pipeline(config, RunOptions(only=["functional.pytest"], out_dir=out))
+>       assert result["checks"][0]["status"] != "PASS"
+E       AssertionError: assert 'PASS' != 'PASS'
+
+tests/test_hard_gate_adversarial.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_hard_gate_adversarial.py::test_duplicate_receipts_do_not_satisfy_minimum
+FAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[SKIPPED]
+FAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[ERROR]
+FAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[UNCALIBRATED]
+FAILED tests/test_hard_gate_adversarial.py::test_missing_selector_is_not_covered_by_other_selector
+FAILED tests/test_hard_gate_adversarial.py::test_unmeasured_filtered_check_is_not_a_clean_result[UNCALIBRATED]
+FAILED tests/test_hard_gate_adversarial.py::test_unmeasured_filtered_check_is_not_a_clean_result[FAIL]
+FAILED tests/test_hard_gate_adversarial.py::test_failed_check_without_finding_cannot_generate_go
+FAILED tests/test_hard_gate_adversarial.py::test_nonexecuted_parent_cannot_supply_pass_receipt
+FAILED tests/test_hard_gate_adversarial.py::test_zero_test_minimum_is_rejected_by_configuration
+FAILED tests/test_hard_gate_adversarial.py::test_stale_junit_cannot_be_used_as_current_execution
+11 failed, 1 passed in 0.16s
+

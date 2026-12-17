@@ -45,29 +45,46 @@ def _select(tests: list[TestCase], patterns: list[str]) -> list[TestCase]:
 
 def evaluate_criterion(criterion: Criterion, results: list[CheckResult], attestations: dict[str, dict[str, str]]) -> CriterionVerdict:
     if criterion.kind == "tests":
-        all_tests = [t for r in results for t in r.tests]
-        chosen = _select(all_tests, criterion.select)
         ref = ", ".join(criterion.select)
-        ran = [t for t in chosen if t.status in (Status.PASS, Status.FAIL)]
-        failed = [t for t in chosen if t.status == Status.FAIL]
-        if failed:
-            return CriterionVerdict("tests", ref, Status.FAIL, f"{len(failed)}/{len(chosen)} failed: " + ", ".join(t.id for t in failed[:5]))
-        if len(ran) < criterion.min_tests:
-            return CriterionVerdict("tests", ref, Status.SKIPPED, f"{len(ran)} executed test(s) match; {criterion.min_tests} required")
-        return CriterionVerdict("tests", ref, Status.PASS, f"{len(ran)} test(s) passed")
+        if criterion.min_tests < 1 or not criterion.select:
+            return CriterionVerdict("tests", ref, Status.ERROR, "positive minimum and selectors required")
+        contributing = [r for r in results if _select(r.tests, criterion.select)]
+        chosen = [t for r in contributing for t in _select(r.tests, criterion.select)]
+        for status in (Status.FAIL, Status.ERROR):
+            bad = [t for t in chosen if t.status == status]
+            if bad:
+                return CriterionVerdict("tests", ref, status, ", ".join(t.id for t in bad[:5]))
+        # All matched evidence must be current and executed; a PASS cannot
+        # compensate for a selected skip, error or uncalibrated observation.
+        for status in (Status.ERROR, Status.SKIPPED, Status.UNCALIBRATED):
+            if any(r.status == status for r in contributing) or any(t.status == status for t in chosen):
+                return CriterionVerdict("tests", ref, status, "selected evidence incomplete: " + status.value)
+        missing = [pattern for pattern in criterion.select if not _select(chosen, [pattern])]
+        if missing:
+            return CriterionVerdict("tests", ref, Status.SKIPPED, "no evidence for selector(s): " + ", ".join(missing))
+        identities = {t.id for t in chosen if t.id and t.status == Status.PASS}
+        if len(identities) < criterion.min_tests:
+            return CriterionVerdict("tests", ref, Status.SKIPPED,
+                                    f"{len(identities)} distinct executed test(s) match; {criterion.min_tests} required")
+        return CriterionVerdict("tests", ref, Status.PASS, f"{len(identities)} distinct test(s) passed")
     if criterion.kind == "check":
         matches = [r for r in results if r.check_id == criterion.check or fnmatch.fnmatch(r.check_id, criterion.check)]
         if not matches:
             return CriterionVerdict("check", criterion.check, Status.SKIPPED, "check did not run")
         if criterion.findings:
             ref = f"{criterion.check} [{', '.join(criterion.findings)}]"
-            blocked = [r for r in matches if r.status in (Status.ERROR, Status.SKIPPED)]
+            blocked = [r for r in matches if r.status in (Status.ERROR, Status.SKIPPED, Status.UNCALIBRATED)]
             if blocked:
                 return CriterionVerdict("check", ref, blocked[0].status, blocked[0].summary[:400])
             hits = [f for r in matches for f in r.findings
                     if any(fnmatch.fnmatch(str(f.evidence.get(k, "")), pat) for pat in criterion.findings for k in ("rule", "key"))]
             if hits:
                 return CriterionVerdict("check", ref, Status.FAIL, "; ".join(f.title for f in hits[:5])[:400])
+            # A failed check can prove an unrelated rule only if its failure
+            # is attributed; an opaque failure is not a clean rule result.
+            if any(r.status == Status.FAIL and (not r.findings or
+                   any(not (f.evidence.get("rule") or f.evidence.get("key")) for f in r.findings)) for r in matches):
+                return CriterionVerdict("check", ref, Status.FAIL, "unattributed check failure")
             return CriterionVerdict("check", ref, Status.PASS, "no matching findings")
         statuses = {r.status for r in matches}
         for status in (Status.FAIL, Status.ERROR, Status.SKIPPED, Status.UNCALIBRATED):
