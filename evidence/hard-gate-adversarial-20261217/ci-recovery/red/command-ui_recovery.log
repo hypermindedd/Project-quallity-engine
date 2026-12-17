@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_probe_navigation_recovery_failure_is_not_hidden _____________
+
+    def test_probe_navigation_recovery_failure_is_not_hidden():
+        from types import SimpleNamespace
+    
+        from pqe.runners.ui import UiRunner
+    
+        result = CheckResult("ui.interaction", "click", Dimension.UI_INTERACTION, Status.PASS)
+        collector = SimpleNamespace(snapshot=lambda: (0, 0, 0), errors=[], console=[], failed=[])
+        UiRunner()._click_everything(result, _ProbePage(), collector, "https://fixture.test/", 1, _ProbeNavigationError)
+>       assert any(f.severity.value in ("SEV0", "SEV1") for f in result.findings)
+E       assert False
+E        +  where False = any(<generator object test_probe_navigation_recovery_failure_is_not_hidden.<locals>.<genexpr> at 0x7ff730966670>)
+
+tests/test_hard_gate_adversarial.py:134: AssertionError
+__________ test_probe_recovery_does_not_swallow_unexpected_exception ___________
+
+    def test_probe_recovery_does_not_swallow_unexpected_exception():
+        from types import SimpleNamespace
+    
+        from pqe.runners.ui import UiRunner
+    
+        result = CheckResult("ui.interaction", "click", Dimension.UI_INTERACTION, Status.PASS)
+        collector = SimpleNamespace(snapshot=lambda: (0, 0, 0), errors=[], console=[], failed=[])
+>       with pytest.raises(ValueError, match="unexpected probe failure"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_hard_gate_adversarial.py:145: Failed
+=========================== short test summary info ============================
+FAILED tests/test_hard_gate_adversarial.py::test_probe_navigation_recovery_failure_is_not_hidden
+FAILED tests/test_hard_gate_adversarial.py::test_probe_recovery_does_not_swallow_unexpected_exception
+2 failed, 12 deselected in 0.05s
+
