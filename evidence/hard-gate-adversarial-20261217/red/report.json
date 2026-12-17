@@ -1,0 +1,189 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "pqe-gates",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "ce25b624b6fb",
+  "started_at": "2026-12-17T08:49:16+00:00",
+  "finished_at": "2026-12-17T08:49:17+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.adversarial"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.adversarial",
+      "title": "adversarial",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.adversarial",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: adversarial",
+          "detail": "    def test_zero_test_minimum_is_rejected_by_configuration(tmp_path):\n        from pqe.config import ConfigError, parse_config\n>       with pytest.raises(ConfigError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'pqe.config.ConfigError'>\n\ntests/test_hard_gate_adversarial.py:72: Failed\n_____________ test_stale_junit_cannot_be_used_as_current_execution _____________\n\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_stale_junit_cannot_be_use0')\n\n    def test_stale_junit_cannot_be_used_as_current_execution(tmp_path):\n        from pqe.config import parse_config\n        from pqe.orchestrator import RunOptions, run_pipeline\n        import sys\n        (tmp_path / \"tests\").mkdir()\n        out = tmp_path / \"out\"\n        out.mkdir()\n        (out/\"pytest-junit.xml\").write_text('<testsuite><testcase classname=\"tests.test_stale\" name=\"test_old_pass\"/></testsuite>')\n        config = parse_config({\"project\":{\"name\":\"sample\"}, \"pytest\":{\"enabled\":True, \"argv\":[sys.executable,\"-c\",\"pass\"]},\n            \"goals\":[{\"id\":\"G\",\"title\":\"actual run\",\"hard_gate\":True,\n                \"criteria\":[{\"kind\":\"check\",\"check\":\"functional.pytest\"}]}]}, tmp_path)\n        result = run_pipeline(config, RunOptions(only=[\"functional.pytest\"], out_dir=out))\n>       assert result[\"checks\"][0][\"status\"] != \"PASS\"\nE       AssertionError: assert 'PASS' != 'PASS'\n\ntests/test_hard_gate_adversarial.py:89: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_hard_gate_adversarial.py::test_duplicate_receipts_do_not_satisfy_minimum\nFAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[SKIPPED]\nFAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[ERROR]\nFAILED tests/test_hard_gate_adversarial.py::test_selected_nonpassing_cases_cannot_be_hidden[UNCALIBRATED]\nFAILED tests/test_hard_gate_adversarial.py::test_missing_selector_is_not_covered_by_other_selector\nFAILED tests/test_hard_gate_adversarial.py::test_unmeasured_filtered_check_is_not_a_clean_result[UNCALIBRATED]\nFAILED tests/test_hard_gate_adversarial.py::test_unmeasured_filtered_check_is_not_a_clean_result[FAIL]\nFAILED tests/test_hard_gate_adversarial.py::test_failed_check_without_finding_cannot_generate_go\nFAILED tests/test_hard_gate_adversarial.py::test_nonexecuted_parent_cannot_supply_pass_receipt\nFAILED tests/test_hard_gate_adversarial.py::test_zero_test_minimum_is_rejected_by_configuration\nFAILED tests/test_hard_gate_adversarial.py::test_stale_junit_cannot_be_used_as_current_execution\n11 failed, 1 passed in 0.16s",
+          "location": null,
+          "evidence": {
+            "key": "adversarial",
+            "argv": [
+              "env",
+              "PYTHONPATH=/workspace/scratch/8afe6087e157/work/pqe-gates/src:/workspace/scratch/8afe6087e157/qa-deps",
+              "python",
+              "-m",
+              "pytest",
+              "tests/test_hard_gate_adversarial.py",
+              "-q"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "1b3b98e4816514e8"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.adversarial",
+          "file": ".",
+          "name": "adversarial",
+          "status": "FAIL",
+          "duration_s": 0.7093651989998762,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-adversarial.log"
+      ],
+      "duration_s": 0.709
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

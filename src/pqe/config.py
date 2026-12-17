@@ -498,6 +498,8 @@ def _goal(r: _Reader) -> Goal:
         c.done()
         if kind == "tests" and not crit.select:
             raise ConfigError("tests criterion requires a non-empty 'select'")
+        if kind == "tests" and crit.min_tests < 1:
+            raise ConfigError("tests criterion requires positive min_tests")
         if kind == "check" and not crit.check:
             raise ConfigError("check criterion requires 'check'")
         if kind == "attestation" and not crit.attestation:

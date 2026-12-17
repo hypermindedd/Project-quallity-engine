@@ -66,6 +66,9 @@ def decide(results: list[CheckResult], goals: list[GoalVerdict]) -> DecisionReco
     sev1 = [f for f in findings if f.severity == Severity.SEV1]
     if sev1:
         conditions.append(f"{len(sev1)} major (SEV1) finding(s)")
+    failed = [r.check_id for r in results if r.status == Status.FAIL]
+    if failed:
+        conditions.append("check(s) failed: " + ", ".join(failed))
     errored = [r.check_id for r in results if r.status == Status.ERROR]
     if errored:
         conditions.append("check(s) could not run: " + ", ".join(errored))
